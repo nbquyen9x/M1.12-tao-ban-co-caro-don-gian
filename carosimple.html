@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>[Thực hành] Tạo bàn cờ caro đơn giản</title>
+</head>
+<body>
+<h3>Game Caro Đơn Giản</h3>
+<div id="carogame"></div>
+
+<script>
+    let b = document.getElementById("carogame");
+    let board = [];
+
+    // 1. Tạo dữ liệu cho bàn cờ (mảng 2 chiều 5x5)
+    for (let i = 0; i < 5; i++) {
+        board[i] = [0, 0, 0, 0, 0];
+    }
+
+    // 2. Hàm dùng để vẽ bàn cờ ra màn hình
+    function renderBoard() {
+        let data = "";
+        for (let i = 0; i < 5; i++) {
+            data += "<br/>"; // Xuống dòng mới
+            for (let j = 0; j < 5; j++) {
+                // Thêm giá trị của ô và khoảng trắng cho đẹp
+                data += board[i][j] + "&nbsp;&nbsp;&nbsp;&nbsp;";
+            }
+        }
+        // Thêm nút bấm vào dưới bàn cờ
+        data += "<br/><br/><button onclick='changeValue()'>Đánh dấu (Change Value)</button>";
+        b.innerHTML = data;
+    }
+
+    // 3. Hàm xử lý khi người dùng nhấn nút
+    function changeValue() {
+        let x = prompt("Nhập dòng (0-4): ");
+        let y = prompt("Nhập cột (0-4): ");
+
+        // Thay đổi giá trị tại ô được chọn
+        board[x][y] = "X";
+
+        // Vẽ lại bàn cờ sau khi đã thay đổi dữ liệu
+        renderBoard();
+    }
+
+    // Chạy lần đầu để hiển thị bàn cờ trắng
+    renderBoard();
+</script>
+</body>
+</html>
